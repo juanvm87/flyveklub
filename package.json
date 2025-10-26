@@ -1,0 +1,47 @@
+{
+  "name": "flyveklub",
+  "version": "1.0.0",
+  "description": "Flight club management system - monorepo",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run dev:frontend\" \"npm run dev:backend\"",
+    "dev:frontend": "cd flyveklub_frontend && npm run dev",
+    "dev:backend": "cd flyveklub_backend && npm run start:dev",
+    "build": "npm run build:frontend && npm run build:backend",
+    "build:frontend": "cd flyveklub_frontend && npm run build",
+    "build:backend": "cd flyveklub_backend && npm run build",
+    "start": "concurrently \"npm run start:frontend\" \"npm run start:backend\"",
+    "start:frontend": "cd flyveklub_frontend && npm start",
+    "start:backend": "cd flyveklub_backend && npm run start:prod",
+    "test": "npm run test:backend",
+    "test:backend": "cd flyveklub_backend && npm test",
+    "test:cov": "cd flyveklub_backend && npm run test:cov",
+    "lint": "npm run lint:frontend && npm run lint:backend",
+    "lint:frontend": "cd flyveklub_frontend && npm run lint",
+    "lint:backend": "cd flyveklub_backend && npm run lint",
+    "install:all": "npm install && npm install --prefix flyveklub_frontend && npm install --prefix flyveklub_backend",
+    "clean": "npm run clean:frontend && npm run clean:backend",
+    "clean:frontend": "cd flyveklub_frontend && rmdir /s /q .next node_modules 2>nul || true",
+    "clean:backend": "cd flyveklub_backend && rmdir /s /q dist node_modules 2>nul || true"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=10.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/flyveklub.git"
+  },
+  "keywords": [
+    "flight-club",
+    "aviation",
+    "nextjs",
+    "nestjs",
+    "typescript"
+  ],
+  "author": "",
+  "license": "MIT"
+}
